@@ -1,184 +1,184 @@
+Klar — ich kann dir einen vollständigen HTML-Code erstellen, der 20 der wichtigsten englischen IT-Security-Begriffe als umdrehbare Karteikarten darstellt.
+Die Karten sind interaktiv: Klick oder Tippen dreht sie um, sodass auf der Vorderseite der englische Begriff steht und auf der Rückseite die deutsche Übersetzung.
+
+HTML + CSS + JavaScript (selbstlaufend, keine externen Bibliotheken)
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Top 20 IT Security Questions</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            margin: 0;
-            padding: 20px;
-        }
-        h1 {
-            text-align: center;
-            colorA: #333;
-        }
-        .question {
-            background: #fff;
-            padding: 15px;
-            margin: 10px 0;
-            border-radius: 5px;
-            box-shadow: 0 0 5px rgba(0,0,0,0.1);
-        }
-        label {
-            font-weight: bold;
-        }
-        input[type="text"] {
-            width: 100%;
-            padding: 8px;
-            margin-top: 5px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-        }
-        button {
-            background-color: #28a745;
-            color: white;
-            padding: 10px 15px;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-        }
-        button:hover {
-            background-color: #218838;
-        }
-        #result {
-            font-weight: bold;
-            margin-top: 20px;
-            text-align: center;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT Security Flashcards</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 20px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .card {
+        width: 200px;
+        height: 120px;
+        perspective: 1000px;
+        margin: 10px;
+    }
+    .card-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transition: transform 0.6s;
+        transform-style: preserve-3d;
+        cursor: pointer;
+    }
+    .card.flipped .card-inner {
+        transform: rotateY(180deg);
+    }
+    .card-front, .card-back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1em;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    .card-front {
+        background-color: #007BFF;
+        color: white;
+    }
+    .card-back {
+        background-color: #ffffff;
+        color: #333;
+        transform: rotateY(180deg);
+        border: 1px solid #ccc;
+    }
+</style>
 </head>
 <body>
 
-<h1>Top 20 IT Security Questions</h1>
+<!-- Karteikarten -->
+<div class="card"><div class="card-inner">
+    <div class="card-front">Firewall</div>
+    <div class="card-back">Sicherheitsbarriere im Netzwerk</div>
+</div></div>
 
-<form id="quizForm">
-    <div class="question">
-        <label>1. What does the acronym "VPN" stand for?</label>
-        <input type="text" name="q1">
-    </div>
-    <div class="question">
-        <label>2. What is the main purpose of a firewall?</label>
-        <input type="text" name="q2">
-    </div>
-    <div class="question">
-        <label>3. What is phishing?</label>
-        <input type="text" name="q3">
-    </div>
-    <div class="question">
-        <label>4. What is two-factor authentication (2FA)?</label>
-        <input type="text" name="q4">
-    </div>
-    <div class="question">
-        <label>5. What is malware?</label>
-        <input type="text" name="q5">
-    </div>
-    <div class="question">
-        <label>6. What is ransomware?</label>
-        <input type="text" name="q6">
-    </div>
-    <div class="question">
-        <label>7. What is encryption?</label>
-        <input type="text" name="q7">
-    </div>
-    <div class="question">
-        <label>8. What is a digital certificate?</label>
-        <input type="text" name="q8">
-    </div>
-    <div class="question">
-        <label>9. What is HTTPS?</label>
-        <input type="text" name="q9">
-    </div>
-    <div class="question">
-        <label>10. What is a brute-force attack?</label>
-        <input type="text" name="q10">
-    </div>
-    <div class="question">
-        <label>11. What is social engineering?</label>
-        <input type="text" name="q11">
-    </div>
-    <div class="question">
-        <label>12. What is a security patch?</label>
-        <input type="text" name="q12">
-    </div>
-    <div class="question">
-        <label>13. What is a zero-day vulnerability?</label>
-        <input type="text" name="q13">
-    </div>
-    <div class="question">
-        <label>14. What is a DDoS attack?</label>
-        <input type="text" name="q14">
-    </div>
-    <div class="question">
-        <label>15. What is a password manager?</label>
-        <input type="text" name="q15">
-    </div>
-    <div class="question">
-        <label>16. What is the difference between symmetric and asymmetric encryption?</label>
-        <input type="text" name="q16">
-    </div>
-    <div class="question">
-        <label>17. What is a security token?</label>
-        <input type="text" name="q17">
-    </div>
-    <div class="question">
-        <label>18. What is multi-factor authentication (MFA)?</label>
-        <input type="text" name="q18">
-    </div>
-    <div class="question">
-        <label>19. What is a honeypot in cybersecurity?</label>
-        <input type="text" name="q19">
-    </div>
-    <div class="question">
-        <label>20. What is the principle of least privilege?</label>
-        <input type="text" name="q20">
-    </div>
+<div class="card"><div class="card-inner">
+    <div class="card-front">Encryption</div>
+    <div class="card-back">Verschlüsselung</div>
+</div></div>
 
-    <button type="button" onclick="checkAnswers()">Submit</button>
-</form>
+<div class="card"><div class="card-inner">
+    <div class="card-front">Authentication</div>
+    <div class="card-back">Authentifizierung</div>
+</div></div>
 
-<div id="result"></div>
+<div class="card"><div class="card-inner">
+    <div class="card-front">Authorization</div>
+    <div class="card-back">Berechtigung</div>
+</div></div>
+
+<div class="card"><div class="card-inner">
+    <div class="card-front">Malware</div>
+    <div class="card-back">Schadsoftware</div>
+</div></div>
+
+<div class="card"><div class="card-inner">
+    <div class="card-front">Phishing</div>
+    <div class="card-back">Betrügerisches Abgreifen von Daten</div>
+</div></div>
+
+<div class="card"><div class="card-inner">
+    <div class="card-front">VPN</div>
+    <div class="card-back">Virtuelles privates Netzwerk</div>
+</div></div>
+
+<div class="card"><div class="card-inner">
+    <div class="card-front">Two-Factor Authentication</div>
+    <div class="card-back">Zwei-Faktor-Authentifizierung</div>
+</div></div>
+
+<div class="card"><div class="card-inner">
+    <div class="card-front">Data Breach</div>
+    <div class="card-back">Datenleck</div>
+</div></div>
+
+<div class="card"><div class="card-inner">
+    <div class="card-front">Backup</div>
+    <div class="card-back">Datensicherung</div>
+</div></div>
+
+<div class="card"><div class="card-inner">
+    <div class="card-front">Patch</div>
+    <div class="card-back">Software-Update zur Fehlerbehebung</div>
+</div></div>
+
+<div class="card"><div class="card-inner">
+    <div class="card-front">Intrusion Detection</div>
+    <div class="card-back">Erkennung von Eindringversuchen</div>
+</div></div>
+
+<div class="card"><div class="card-inner">
+    <div class="card-front">Zero Trust</div>
+    <div class="card-back">Sicherheitsmodell ohne Vertrauensvorschuss</div>
+</div></div>
+
+<div class="card"><div class="card-inner">
+    <div class="card-front">Social Engineering</div>
+    <div class="card-back">Manipulation von Menschen zur Informationsgewinnung</div>
+</div></div>
+
+<div class="card"><div class="card-inner">
+    <div class="card-front">DDoS Attack</div>
+    <div class="card-back">Verteilte Denial-of-Service-Attacke</div>
+</div></div>
+
+<div class="card"><div class="card-inner">
+    <div class="card-front">Public Key</div>
+    <div class="card-back">Öffentlicher Schlüssel</div>
+</div></div>
+
+<div class="card"><div class="card-inner">
+    <div class="card-front">Private Key</div>
+    <div class="card-back">Privater Schlüssel</div>
+</div></div>
+
+<div class="card"><div class="card-inner">
+    <div class="card-front">Digital Signature</div>
+    <div class="card-back">Digitale Signatur</div>
+</div></div>
+
+<div class="card"><div class="card-inner">
+    <div class="card-front">Security Policy</div>
+    <div class="card-back">Sicherheitsrichtlinie</div>
+</div></div>
+
+<div class="card"><div class="card-inner">
+    <div class="card-front">Access Control</div>
+    <div class="card-back">Zugriffskontrolle</div>
+</div></div>
 
 <script>
-    // Simple answer checking (case-insensitive)
-    const answers = {
-        q1: "virtual private network",
-        q2: "block unauthorized access",
-        q3: "fraudulent attempt to obtain sensitive information",
-        q4: "verification using two different factors",
-        q5: "malicious software",
-        q6: "malware that demands ransom",
-        q7: "process of converting data into code",
-        q8: "electronic document that proves identity",
-        q9: "hypertext transfer protocol secure",
-        q10: "attempt to guess passwords by trying many combinations",
-        q11: "manipulating people to reveal confidential information",
-        q12: "update that fixes security vulnerabilities",
-        q13: "unknown vulnerability exploited before patch",
-        q14: "distributed denial of service attack",
-        q15: "software that stores and manages passwords",
-        q16: "symmetric uses same key, asymmetric uses public/private keys",
-        q17: "physical or digital device for authentication",
-        q18: "authentication using multiple factors",
-        q19: "system designed to attract attackers",
-        q20: "users have only the access necessary for their role"
-    };
-
-    function checkAnswers() {
-        let score = 0;
-        const form = document.forms["quizForm"];
-        for (let key in answers) {
-            let userAnswer = form[key].value.trim().toLowerCase();
-            if (userAnswer.includes(answers[key])) {
-                score++;
-            }
-        }
-        document.getElementById("result").innerText = 
-            `You scored ${score} out of 20 correct.`;
-    }
+    // Karten umdrehen bei Klick
+    document.querySelectorAll('.card').forEach(card => {
+        card.addEventListener('click', () => {
+            card.classList.toggle('flipped');
+        });
+    });
 </script>
 
 </body>
 </html>
+
+Funktionsweise
+CSS sorgt für den Flip-Effekt mit transform: rotateY(180deg).
+JavaScript toggelt die Klasse .flipped beim Klick.
+20 Karten enthalten jeweils einen englischen IT-Security-Begriff und die deutsche Übersetzung.
+Responsive: Passt sich automatisch an Bildschirmgröße an.
+
+💡 Wenn du möchtest, kann ich dir auch eine Version mit zufälliger Reihenfolge oder Suchfunktion bauen, damit du die Karten gezielt üben kannst.
+Willst du, dass ich das gleich ergänze?
