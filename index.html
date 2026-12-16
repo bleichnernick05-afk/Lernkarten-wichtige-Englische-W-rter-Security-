@@ -1,105 +1,70 @@
-Hier ist ein vollständiges, lauffähiges HTML/CSS-Beispiel für umdrehbare Karteikarten (Flip Cards), die sich beim Hover oder Klick umdrehen.
-Das Beispiel ist ohne JavaScript und funktioniert rein mit HTML & CSS.
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Umdrehbare Karteikarten</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f0f0f0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-        }
-
-        .card-container {
-            perspective: 1000px; /* Ermöglicht 3D-Effekt */
-        }
-
-        .card {
-            width: 300px;
-            height: 200px;
-            position: relative;
-            transform-style: preserve-3d;
-            transition: transform 0.6s;
-        }
-
-        /* Karte dreht sich bei Hover */
-        .card-container:hover .card {
-            transform: rotateY(180deg);
-        }
-
-        .card-face {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            backface-visibility: hidden; /* Verhindert Rückseite sichtbar */
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 1.2em;
-        }
-
-        .card-front {
-            background-color: #ffffff;
-        }
-
-        .card-back {
-            background-color: #4CAF50;
-            color: white;
-            transform: rotateY(180deg);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flip Card Beispiel</title>
+<style>
+  .flip-card {
+    width: 300px;
+    height: 200px;
+    background-color: transparent;
+    perspective: 1000px; /* 3D-Effekt */
+  }
+  .flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+  }
+  .flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+  }
+  .flip-card-front,
+  .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+  .flip-card-front {
+    background-color: #f1f1f1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .flip-card-front h3 {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+  .flip-card-back {
+    background-color: #4f46e5;
+    color: white;
+    transform: rotateY(180deg);
+    padding: 10px;
+  }
+  .flip-card-back p {
+    margin: 5px 0 0;
+    font-size: 0.9rem;
+  }
+</style>
 </head>
 <body>
 
-    <div class="card-container">
-        <div class="card">
-            <div class="card-face card-front">
-                <strong>Frage:</strong> Was ist die Hauptstadt von Deutschland?
-            </div>
-            <div class="card-face card-back">
-                <strong>Antwort:</strong> Berlin
-            </div>
-        </div>
+<div class="flip-card">
+  <div class="flip-card-inner">
+    <div class="flip-card-front">
+      <h3>Vorderseite</h3>
     </div>
+    <div class="flip-card-back">
+      <p>Rückseite</p>
+    </div>
+  </div>
+</div>
 
 </body>
 </html>
-
-Erklärung:
-.card-container
-Enthält die Karte und sorgt mit perspective für den 3D-Effekt.
-.card
-Dreht sich bei Hover um die Y-Achse (rotateY(180deg)).
-.card-face
-Vorder- und Rückseite der Karte, mit backface-visibility: hidden damit die Rückseite nicht durchscheint.
-Hover-Effekt
-Beim Überfahren mit der Maus dreht sich die Karte.
-
-💡 Tipp:
-Wenn du die Karten per Klick statt Hover umdrehen willst, kann man mit JavaScript eine Klasse toggeln:
-
-document.querySelectorAll('.card-container').forEach(container => {
-    container.addEventListener('click', () => {
-        container.querySelector('.card').classList.toggle('flipped');
-    });
-});
-
-
-Und im CSS:
-
-.card.flipped {
-    transform: rotateY(180deg);
-}
-
-
-Möchtest du, dass ich dir gleich mehrere Karteikarten in einem Raster mit diesem Flip-Effekt erstelle?
-Das wäre ideal für ein Karteikarten-Lernsystem.
