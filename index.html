@@ -1,73 +1,184 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Flip-Card Beispiel</title>
-<style>
-  /* Container für die Karte */
-  .flip-card {
-    width: 250px;
-    height: 350px;
-    background-color: transparent;
-    perspective: 1000px; /* 3D-Effekt */
-  }
-
-  /* Inneres Element mit Vorder- und Rückseite */
-  .flip-card-inner {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    text-align: center;
-    transition: transform 0.6s;
-    transform-style: preserve-3d;
-  }
-
-  /* Drehen bei Hover */
-  .flip-card:hover .flip-card-inner {
-    transform: rotateY(180deg);
-  }
-
-  /* Vorder- und Rückseite */
-  .flip-card-front, .flip-card-back {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    -webkit-backface-visibility: hidden;
-    backface-visibility: hidden;
-  }
-
-  /* Vorderseite */
-  .flip-card-front {
-    background-color: #bbb;
-    color: black;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-  }
-
-  /* Rückseite */
-  .flip-card-back {
-    background-color: dodgerblue;
-    color: white;
-    transform: rotateY(180deg);
-  }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top 20 IT Security Questions</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .question {
+            background: #fff;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+        }
+        label {
+            font-weight: bold;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        #result {
+            font-weight: bold;
+            margin-top: 20px;
+            text-align: center;
+        }
+    </style>
 </head>
 <body>
 
-<div class="flip-card">
-  <div class="flip-card-inner">
-    <div class="flip-card-front">
-      <h2>Vorderseite</h2>
-      <p>Flip-Card Beispiel</p>
+<h1>Top 20 IT Security Questions</h1>
+
+<form id="quizForm">
+    <div class="question">
+        <label>1. What does the acronym "VPN" stand for?</label>
+        <input type="text" name="q1">
     </div>
-    <div class="flip-card-back">
-      <h2>Rückseite</h2>
-      <p>Jetzt ist die Rückseite sichtbar</p>
+    <div class="question">
+        <label>2. What is the main purpose of a firewall?</label>
+        <input type="text" name="q2">
     </div>
-  </div>
-</div>
+    <div class="question">
+        <label>3. What is phishing?</label>
+        <input type="text" name="q3">
+    </div>
+    <div class="question">
+        <label>4. What is two-factor authentication (2FA)?</label>
+        <input type="text" name="q4">
+    </div>
+    <div class="question">
+        <label>5. What is malware?</label>
+        <input type="text" name="q5">
+    </div>
+    <div class="question">
+        <label>6. What is ransomware?</label>
+        <input type="text" name="q6">
+    </div>
+    <div class="question">
+        <label>7. What is encryption?</label>
+        <input type="text" name="q7">
+    </div>
+    <div class="question">
+        <label>8. What is a digital certificate?</label>
+        <input type="text" name="q8">
+    </div>
+    <div class="question">
+        <label>9. What is HTTPS?</label>
+        <input type="text" name="q9">
+    </div>
+    <div class="question">
+        <label>10. What is a brute-force attack?</label>
+        <input type="text" name="q10">
+    </div>
+    <div class="question">
+        <label>11. What is social engineering?</label>
+        <input type="text" name="q11">
+    </div>
+    <div class="question">
+        <label>12. What is a security patch?</label>
+        <input type="text" name="q12">
+    </div>
+    <div class="question">
+        <label>13. What is a zero-day vulnerability?</label>
+        <input type="text" name="q13">
+    </div>
+    <div class="question">
+        <label>14. What is a DDoS attack?</label>
+        <input type="text" name="q14">
+    </div>
+    <div class="question">
+        <label>15. What is a password manager?</label>
+        <input type="text" name="q15">
+    </div>
+    <div class="question">
+        <label>16. What is the difference between symmetric and asymmetric encryption?</label>
+        <input type="text" name="q16">
+    </div>
+    <div class="question">
+        <label>17. What is a security token?</label>
+        <input type="text" name="q17">
+    </div>
+    <div class="question">
+        <label>18. What is multi-factor authentication (MFA)?</label>
+        <input type="text" name="q18">
+    </div>
+    <div class="question">
+        <label>19. What is a honeypot in cybersecurity?</label>
+        <input type="text" name="q19">
+    </div>
+    <div class="question">
+        <label>20. What is the principle of least privilege?</label>
+        <input type="text" name="q20">
+    </div>
+
+    <button type="button" onclick="checkAnswers()">Submit</button>
+</form>
+
+<div id="result"></div>
+
+<script>
+    // Simple answer checking (case-insensitive)
+    const answers = {
+        q1: "virtual private network",
+        q2: "block unauthorized access",
+        q3: "fraudulent attempt to obtain sensitive information",
+        q4: "verification using two different factors",
+        q5: "malicious software",
+        q6: "malware that demands ransom",
+        q7: "process of converting data into code",
+        q8: "electronic document that proves identity",
+        q9: "hypertext transfer protocol secure",
+        q10: "attempt to guess passwords by trying many combinations",
+        q11: "manipulating people to reveal confidential information",
+        q12: "update that fixes security vulnerabilities",
+        q13: "unknown vulnerability exploited before patch",
+        q14: "distributed denial of service attack",
+        q15: "software that stores and manages passwords",
+        q16: "symmetric uses same key, asymmetric uses public/private keys",
+        q17: "physical or digital device for authentication",
+        q18: "authentication using multiple factors",
+        q19: "system designed to attract attackers",
+        q20: "users have only the access necessary for their role"
+    };
+
+    function checkAnswers() {
+        let score = 0;
+        const form = document.forms["quizForm"];
+        for (let key in answers) {
+            let userAnswer = form[key].value.trim().toLowerCase();
+            if (userAnswer.includes(answers[key])) {
+                score++;
+            }
+        }
+        document.getElementById("result").innerText = 
+            `You scored ${score} out of 20 correct.`;
+    }
+</script>
 
 </body>
 </html>
