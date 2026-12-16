@@ -1,3 +1,3 @@
 # CompTIA-SecurityPlus-Lehrnkarten
-Englisch zu Deutsch Übersetzen 
+Wichtige lehrnbegriffe 
  https://bleichnernick05-afk.github.io/Lernkarten-wichtige-Englische-W-rter-Security-/
