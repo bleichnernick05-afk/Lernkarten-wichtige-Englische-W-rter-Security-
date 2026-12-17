@@ -166,6 +166,76 @@ details.kategorie {
   margin: 16px auto !important;
   clear: both !important;
  }
+ details.kategorie .flip-card { 
+  transition: transform 0.2s ease !important; 
+  margin: 18px auto !important; 
+ }
+ details.kategorie .flip-card:hover { 
+  transform: translateY(-4px) !important; 
+ }
+ /* Vorderseite: Modernes Weiß mit blauem Akzent */ 
+ details.kategorie .flip-card-front { 
+  background: #ffffff !important; 
+  color: #0f172a !important; 
+  border: 1px solid #e2e8f0 !important; 
+  border-top: 5px solid #2563eb !important; 
+  border-radius: 16px !important; 
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06) !important; 
+ }
+ details.kategorie .flip-card-front h3 { 
+  font-size: 1.5rem !important; 
+  font-weight: 700 !important; 
+  letter-spacing: -0.02em !important; 
+  margin: 0 !important; 
+ }
+ /* Kleiner Hinweis unten auf der Vorderseite */ 
+ details.kategorie .flip-card-front::after { 
+  content: "↻ Klicken zum Umdrehen"; 
+  position: absolute; 
+  bottom: 14px; 
+  font-size: 0.78rem; 
+  color: #94a3b8; 
+  font-weight: 500; 
+ } 
+ /* Rückseite: Dunkles Schieferblau für klaren Lern-Kontrast */ 
+ details.kategorie .flip-card-back 
+ {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important; 
+  color: #f8fafc !important; 
+  border: 1px solid #334155 !important; 
+  border-radius: 16px !important; 
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15) !important; 
+  justify-content: center !important; 
+  align-items: flex-start !important; 
+  text-align: left !important; 
+  padding: 22px 24px !important; 
+ }
+ /* Elemente auf der Rückseite */ 
+ .back-translation { 
+  color: #60a5fa !important; 
+  font-size: 1.15rem !important; 
+  font-weight: 700 !important; 
+  border-bottom: 1px solid #334155 !important; 
+  padding-bottom: 8px !important; 
+  margin-bottom: 10px !important; 
+  width: 100% !important; 
+ }
+ .back-explanation, .back-explantation { 
+  color: #e2e8f0 !important; 
+  font-size: 0.95rem !important; 
+  line-height: 1.5 !important; 
+  margin: 0 0 12px 0 !important; 
+ } 
+ .back-example { 
+  background: rgba(59, 130, 246, 0.15) !important; 
+  border-left: 3px solid #3b82f6 !important; 
+  color: #cbd5e1 !important; 
+  padding: 8px 12px !important;
+  border-radius: 6px !important; 
+  font-size: 0.85rem !important; 
+  width: 100% !important; 
+  box-sizing: border-box !important; 
+ }
 </style>
 </head>
 <body>
