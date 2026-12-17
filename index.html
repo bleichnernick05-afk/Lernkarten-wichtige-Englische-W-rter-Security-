@@ -85,6 +85,12 @@
   font-size: 0.95rem; 
   line-height: 1.5; 
 }
+
+ document.querlySelectorall('.flip-card').forEach(card => {
+  card.addEventListener('click', () => {
+   card.classList.toggle('flipped');
+  });
+ });
 </style>
 </head>
 <body>
