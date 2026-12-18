@@ -803,7 +803,7 @@ details.kategorie {
     document.getElementById('hauptseite').style.display = 'none'; 
     document.getElementById('aufgaben-seite').style.display = 'block'; 
     document.getElementById('grundlagen-seite').style.display = 'none'; 
-    document.getElementById('kontrollen-seite').style.display = 'block';
+    document.getElementById('kontrollen-seite').style.display = 'none';
     window.scrollTo(0, 0);
    }
    
@@ -812,6 +812,14 @@ details.kategorie {
     document.getElementById('aufgaben-seite').style.display = 'none';
     document.getElementById('grundlagen-seite').style.display = 'block'; 
     document.getElementById('kontrollen-seite').style.display = 'none';
+    window.scrollTo(0, 0); 
+   } 
+
+    function zeigeKontrollen() { 
+    document.getElementById('hauptseite').style.display = 'none'; 
+    document.getElementById('aufgaben-seite').style.display = 'none';
+    document.getElementById('grundlagen-seite').style.display = 'none'; 
+    document.getElementById('kontrollen-seite').style.display = 'block';
     window.scrollTo(0, 0); 
    } 
   </script>
