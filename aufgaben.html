@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flip Card Beispiel</title>
+<style> 
+  * { box-sizing: border-box; 
+     margin: 0; padding: 0; 
+     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
+    } 
+  
+  body { 
+    background-image: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.75)), url('cybersecurity-information-network-protection-future-600nw-1552462901.webp');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    color: #f8fafc; 
+    padding: 40px 20px; 
+    max-width: 1200px; 
+   margin: 0 auto; 
+  } 
+  
+  h1, h2 { 
+    color: #ffffff;
+    margin: 32px 0 16px 0; 
+    padding-bottom: 8px; 
+    border-bottom: 2px solid #e2e8f0; 
+  }
+  
+  /* Sorgt dafür, dass Karten nebeneinander im Grid stehen */ 
+  .grid, .container, .cards-container { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+    gap: 24px; margin-bottom: 32px; 
+  }
+  
+  /* Falls Karten direkt im body liegen, bekommen sie Abstand */ 
+  .flip-card { 
+    background-color: transparent; 
+    width: 100%;
+    max-width: 600px;
+    min-height: 240px; 
+    perspective: 1000px; 
+    cursor: pointer; 
+    display: block; 
+    margin: 16px;  
+  }
+  
+  .flip-card-inner {
+    display: grid;
+    position: relative; 
+    width: 100%; 
+    height: 100%; 
+    text-align: center; 
+    transition: transform 0.6s; 
+    transform-style: preserve-3d; 
+  }
+  
+  .flip-card.flipped .flip-card-inner { 
+    transform: rotateY(180deg); 
+  }
+  
+  .flip-card-front, .flip-card-back { 
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    position: absolute; 
+    width: 100%; 
+    height: 100%;
+    box-sizing: border-box;
+    backface-visibility: hidden; 
+    border-radius: 14px; 
+    padding: 20px; 
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06); 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center; 
+    overflow-y: auto; 
+  }
+  
+  .flip-card-front { 
+    background-color: #ffffff; 
+    border: 1px solid #e2e8f0; 
+    color: #0f172a; 
+    font-weight: 600; 
+    font-size: 1.15rem; 
+  }
+  
+.flip-card-back { 
+  background-color: #1e293b; 
+  color: #f8fafc; 
+  transform: rotateY(180deg); 
+  font-size: 0.95rem; 
+  line-height: 1.5; 
+}
+ .bild-header { 
+  position: relative; 
+  display: block; 
+  width: 100%; 
+  max-width: 600px; 
+  margin: 15px auto; 
+  border-radius: 12px; 
+  overflow: hidden; 
+  cursor: pointer; 
+  list-style: none; 
+ }
+ 
+ .bild-header::-webkit-details-marker { 
+  display: none; 
+ }
+ 
+ .bild-header img { 
+  width: 100%; 
+  height: 160px; 
+  object-fit: cover; 
+  display: block; 
+  filter: brightness(0.65); 
+  transition: transform 0.3s, 
+   filter 0.3s; 
+ }
+ 
+ .bild-header:hover img { 
+  filter: brightness(0.8); 
+  transform: scale(1.02); 
+ }
+ 
+ .bild-header h2 { 
+  position: absolute; 
+  top: 50%; 
+  left: 50%; 
+  transform: translate(-50%, -50%); 
+  width: 90%; margin: 0; 
+  color: white; 
+  text-align: center; 
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8); 
+ }
+ 
+ /* Kleines Status-Symbol rechts unten im Bild */ 
+ .bild-header::after { 
+  content: "▼ Aufklappen"; 
+  position: absolute; 
+  bottom: 10px; 
+  right: 14px; 
+  background: rgba(0, 0, 0, 0.6); 
+  color: white; 
+  font-size: 0.75em; 
+  padding: 4px 10px; 
+  border-radius: 20px; 
+ }
+ 
+ details[open] .bild-header::after { 
+  content: "▲ Zuklappen"; 
+ }
+ details.kategorie {
+  display.block;
+  margin-bottom: 24px;
+ }
+details.kategorie {
+ display: block !important;
+ position: relative !important;
+ height: auto !important;
+ owerflow: visible !important;
+ margin-bottom: 30px !important;
+ clear: both !important;
+}
+
+ details.kategorie .flip-card {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: 600px !important; 
+  height: 220px !important;
+  margin: 16px auto !important;
+  clear: both !important;
+ }
+ details.kategorie .flip-card { 
+  transition: transform 0.2s ease !important; 
+  margin: 18px auto !important; 
+ }
+ details.kategorie .flip-card:hover { 
+  transform: translateY(-4px) !important; 
+ }
+ /* Vorderseite: Modernes Weiß mit blauem Akzent */ 
+ details.kategorie .flip-card-front { 
+  background: #ffffff !important; 
+  color: #0f172a !important; 
+  border: 1px solid #e2e8f0 !important; 
+  border-top: 5px solid #2563eb !important; 
+  border-radius: 16px !important; 
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06) !important; 
+ }
+ details.kategorie .flip-card-front h3 { 
+  font-size: 1.5rem !important; 
+  font-weight: 700 !important; 
+  letter-spacing: -0.02em !important; 
+  margin: 0 !important; 
+ }
+ /* Kleiner Hinweis unten auf der Vorderseite */ 
+ details.kategorie .flip-card-front::after { 
+  content: "↻ Klicken zum Umdrehen"; 
+  position: absolute; 
+  bottom: 14px; 
+  font-size: 0.78rem; 
+  color: #94a3b8; 
+  font-weight: 500; 
+ } 
+ /* Rückseite: Dunkles Schieferblau für klaren Lern-Kontrast */ 
+ details.kategorie .flip-card-back 
+ {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important; 
+  color: #f8fafc !important; 
+  border: 1px solid #334155 !important; 
+  border-radius: 16px !important; 
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15) !important; 
+  justify-content: center !important; 
+  align-items: flex-start !important; 
+  text-align: left !important; 
+  padding: 22px 24px !important; 
+ }
+ /* Elemente auf der Rückseite */ 
+ .back-translation { 
+  color: #60a5fa !important; 
+  font-size: 1.15rem !important; 
+  font-weight: 700 !important; 
+  border-bottom: 1px solid #334155 !important; 
+  padding-bottom: 8px !important; 
+  margin-bottom: 10px !important; 
+  width: 100% !important; 
+ }
+ .back-explanation, .back-explantation { 
+  color: #e2e8f0 !important; 
+  font-size: 0.95rem !important; 
+  line-height: 1.5 !important; 
+  margin: 0 0 12px 0 !important; 
+ } 
+ .back-example { 
+  background: rgba(59, 130, 246, 0.15) !important; 
+  border-left: 3px solid #3b82f6 !important; 
+  color: #cbd5e1 !important; 
+  padding: 8px 12px !important;
+  border-radius: 6px !important; 
+  font-size: 0.85rem !important; 
+  width: 100% !important; 
+  box-sizing: border-box !important; 
+ }
+ /* === UNTERSCHIEDLICHE AKZENTFARBEN PRO THEMA === */ 
+ /* THEMA 1: Blau (Grundlagen) */ 
+ details.kategorie:nth-of-type(1) .flip-card-front { 
+  border-top-color: #2563eb !important; 
+ }
+ details.kategorie:nth-of-type(1) .back-translation { 
+  color: #60a5fa !important; 
+ }
+ details.kategorie:nth-of-type(1) .back-example { 
+  background: rgba(37, 99, 235, 0.15) !important; 
+  border-left-color: #3b82f6 !important; 
+ }
+ /* THEMA 2: Rot (Angriffe & Schwachstellen) */ 
+ details.kategorie:nth-of-type(2) .flip-card-front { 
+  border-top-color: #dc2626 !important; 
+ }
+ details.kategorie:nth-of-type(2) .back-translation { 
+  color: #f87171 !important; 
+ }
+ details.kategorie:nth-of-type(2) .back-example { 
+  background: rgba(220, 38, 38, 0.15) !important; 
+  border-left-color: #ef4444 !important; 
+ }
+ /* THEMA 3: Grün (Architektur & Kryptografie) */ 
+ details.kategorie:nth-of-type(3) .flip-card-front { 
+  border-top-color: #059669 !important; 
+ }
+ details.kategorie:nth-of-type(3) .back-translation { 
+  color: #34d399 !important; 
+ }
+ details.kategorie:nth-of-type(3) .back-example { 
+  background: rgba(5, 150, 105, 0.15) !important; 
+  border-left-color: #10b981 !important; 
+ }
+ /* THEMA 4: Gelb ( Security Operations (Betrieb, IAM & Incident Response)) */ 
+ details.kategorie:nth-of-type(4) .flip-card-front { 
+  border-top-color: #eab308 !important; 
+ }
+ details.kategorie:nth-of-type(4) .back-translation { 
+  color: #facc15 !important; 
+ }
+ details.kategorie:nth-of-type(4) .back-example { 
+  background: rgba(234, 179, 8, 0.15) !important; 
+  border-left-color: #eab308 !important; 
+ }
+   /* THEMA 5: Lila (Security Program Management and Oversight (Governance, Risiko & Compliance)) */ 
+ details.kategorie:nth-of-type(5) .flip-card-front { 
+  border-top-color: #a855f7 !important; 
+ }
+ details.kategorie:nth-of-type(5) .back-translation { 
+  color: #c084fc !important; 
+ }
+ details.kategorie:nth-of-type(5) .back-example { 
+  background: rgba(234, 179, 8, 0.15) !important; 
+  border-left-color: #a855fc !important;
+
+</style>
+</head>
+<body>
+<div style="text-algin:center; margin: 25px 0;">
+ <a href="aufgaben.html" target="_blank" style="background-color: #3b82f6; color: white; padding: 14px 28px; text-decoration: none; border-radius: 10px; frontweight: blod; front-size: 16px; display: inline-block; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);">
+  Aufgaben und Quiz auf seperater Seite öffnen
+ </a>
+</div>
+ <!--KATEGORIE 1 -->
+ <details class="kategorie">
+  <summary class="bild-header">
+  <img src="general-security-concepts-l.jpg" alt="Grafik der CIA Triad" class="kategorie-bild">
+   <h2>1. General Security Concepts (Grundlagen & Kontrollen)</h2>
+  </summary>
+
+<div class="flip-card">
+  <div class="flip-card-inner">
+    <div class="flip-card-front">
+      <h3>CIA Triad</h3>
+    </div>
+    <div class="flip-card-back">
+     <div class="back-translation">CIA-Triade (Schutzziele)</div>
+      <p class="back-explantation">
+       Vertraulichkeit (Confidentiality), Integrität (Integrity) und Verfügbarkeit (Availability).
+      </p>
+     <div class="back-example">
+      <strong>Beispiel:</strong> Backups sichern die Verfügbarkeit, Verschlüsselung schützt die Vertraulichkeit.
+    </div>
+  </div>
+</div>
+</div>
+  
+  <div class="flip-card">
+  <div class="flip-card-inner">
+    <div class="flip-card-front">
+      <h3>Non-Repudiation</h3>
+    </div>
+    <div class="flip-card-back">
+     <div class="back-translation">Non-Repudiation (Nichtabstreitbarkeit/Verbindlichkeit)</div>
+      <p class="back-explantation">
+       Nachweisbarkeit der Aktion, sodass der Urheber sie im Nachhinein nichr glaubhaft leugnen kann.
+      </p>
+     <div class="back-example">
+      <strong>Beispiel:</strong> Digitale Signaturen beweisen die Urheberschaft einer E-Mail, Audit-Logs dokumentieren Systemänderungen.
+     </div>
+  </div>
+</div>
+</div>
+
+  <div class="flip-card">
+  <div class="flip-card-inner">
+    <div class="flip-card-front">
+      <h3>Zero Trust</h3>
+    </div>
+    <div class="flip-card-back">
+      <p>Zero Trust Modell</p>
+    </div>
+  </div>
+</div>
+
+  <div class="flip-card">
+  <div class="flip-card-inner">
+    <div class="flip-card-front">
+      <h3>AAA</h3>
+    </div>
+    <div class="flip-card-back">
+      <p>Authentifizierung, Autorisierung, Protokollierung</p>
+    </div>
+  </div>
+</div>
+
+  <div class="flip-card">
+  <div class="flip-card-inner">
+    <div class="flip-card-front">
+      <h3>Preventive/Detective/Corrective</h3>
+    </div>
+    <div class="flip-card-back">
+      <p>Vorbeugend/aufdeckend/korrigieren</p>
+    </div>
+  </div>
+</div>
+
+  <div class="flip-card">
+  <div class="flip-card-inner">
+    <div class="flip-card-front">
+      <h3>Compensating control</h3>
+    </div>
+    <div class="flip-card-back">
+      <p>Kompensierende Maßnahme</p>
+    </div>
+  </div>
+</div>
+ </details>
+
+  <!--KATEGORIE 2 -->
+  <details class="kategorie">
+    <summary class="bild-header">
+  <img src="Security-Domain-2-Threats-Vulnerabilities-Mitigations.jpg" alt="Grafik der CIA Triad" class="kategorie-bild">
+  <h2>2. Threats, Vulnerabilities and Mitigations (Angriffe/Schwachstellen)</h2>
+    </summary>
+
+   <div class="flip-card">
+  <div class="flip-card-inner">
+    <div class="flip-card-front">
+      <h3>Vulnerability</h3>
+    </div>
+    <div class="flip-card-back">
+      <p>Schwachstelle</p>
+    </div>
+  </div>
+</div>
+ 
+    <div class="flip-card">
+  <div class="flip-card-inner">
+    <div class="flip-card-front">
+      <h3>Exploit</h3>
+    </div>
+    <div class="flip-card-back">
+      <p>Ausnutzung</p>
+    </div>
+  </div>
+</div>
+
+    <div class="flip-card">
+  <div class="flip-card-inner">
+    <div class="flip-card-front">
+      <h3>Social Engineering</h3>
+    </div>
+    <div class="flip-card-back">
+      <p>Sozial Engineering</p>
+    </div>
+  </div>
+</div>
+
+    <div class="flip-card">
+  <div class="flip-card-inner">
+    <div class="flip-card-front">
+      <h3>Ransomware</h3>
+    </div>
+    <div class="flip-card-back">
+      <p>Erpressungssoftware</p>
+    </div>
+  </div>
+</div>
+
+    <div class="flip-card">
+  <div class="flip-card-inner">
+    <div class="flip-card-front">
+      <h3>Zero-Day</h3>
+    </div>
+    <div class="flip-card-back">
+      <p>Schwachstelle/Angriff</p>
+    </div>
+  </div>
+</div>
+
+    <div class="flip-card">
+  <div class="flip-card-inner">
+    <div class="flip-card-front">
+      <h3>Supply Chain Attack</h3>
+    </div>
+    <div class="flip-card-back">
+      <p>Lieferkettenangriff</p>
+    </div>
+  </div>
+</div>
+
+    <div class="flip-card">
+  <div class="flip-card-inner">
+    <div class="flip-card-front">
+      <h3>Mitigation</h3>
+    </div>
+    <div class="flip-card-back">
+      <p>Risikominderung/Gegenmaßnahme</p>
+    </div>
+  </div>
+</div>
+  </details>
+
+   <!--KATEGORIE 3 -->
+    <details class="kategorie">
+      <summary class="bild-header">
+  <img src="Sicherheitsarchitektur_ Netzwerke und Kryptografie.png" alt="Grafik der CIA Triad" class="kategorie-bild">
+     <h2>3. Security Architecture (Architektur, Netzwerk & Kryptografie)</h2>
+      </summary>
+     
+    <div class="flip-card">
+  <div class="flip-card-inner">
+    <div class="flip-card-front">
+      <h3>Segmentation/VLAN</h3>
+    </div>
+    <div class="flip-card-back">
+      <p>Segmentierung Virtuelles LAN</p>
+    </div>
+  </div>
+</div>
+
+    <div class="flip-card">
+  <div class="flip-card-inner">
+    <div class="flip-card-front">
+      <h3>DMZ (Demilitatarized Zone)</h3>
+    </div>
+    <div class="flip-card-back">
+      <p>Demilitarisierte Zone</p>
+    </div>
+  </div>
+</div>
+
+    <div class="flip-card">
+  <div class="flip-card-inner">
+    <div class="flip-card-front">
+      <h3>PKI</h3>
+    </div>
+    <div class="flip-card-back">
+      <p>Public Key Infrastruktur</p>
+    </div>
+  </div>
+</div>
+
+    <div class="flip-card">
+  <div class="flip-card-inner">
+    <div class="flip-card-front">
+      <h3>Symetric vs. Asymmetric</h3>
+    </div>
+    <div class="flip-card-back">
+      <p>Symmetrisch vs. Asymmetrisch</p>
+    </div>
+  </div>
+</div>
+
+    <div class="flip-card">
+  <div class="flip-card-inner">
+    <div class="flip-card-front">
+      <h3>Hashing/Salting</h3>
+    </div>
+    <div class="flip-card-back">
+      <p>Hashing/Salting</p>
+    </div>
+  </div>
+</div>
+
+    <div class="flip-card">
+  <div class="flip-card-inner">
+    <div class="flip-card-front">
+      <h3>HSM/TPM</h3>
+    </div>
+    <div class="flip-card-back">
+      <p>Hardware Security Module/Trusted Platform Module</p>
+    </div>
+  </div>
+</div>
+    </details>
+
+     <!--KATEGORIE 4 -->
+     <details class="kategorie">
+      <summary class="bild-header">
+  <img src="incident-response-management-blog.jpg" alt="Grafik der CIA Triad" class="kategorie-bild">
+      <h2>4. Security Operations (Betrieb, IAM & Incident Response)</h2>
+      </summary>
+      
+    <div class="flip-card">
+  <div class="flip-card-inner">
+    <div class="flip-card-front">
+      <h3>IAM</h3>
+    </div>
+    <div class="flip-card-back">
+      <p>Identity and Access Management</p>
+    </div>
+  </div>
+</div>
+
+    <div class="flip-card">
+  <div class="flip-card-inner">
+    <div class="flip-card-front">
+      <h3>MFA/SSO/Federation</h3>
+    </div>
+    <div class="flip-card-back">
+      <p>Multi-Faktor-Authentifizierung/Single Sing On/Förderation</p>
+    </div>
+  </div>
+</div>
+
+    <div class="flip-card">
+  <div class="flip-card-inner">
+    <div class="flip-card-front">
+      <h3>PAM</h3>
+    </div>
+    <div class="flip-card-back">
+      <p>Privileged Access Management</p>
+    </div>
+  </div>
+</div>
+
+    <div class="flip-card">
+  <div class="flip-card-inner">
+    <div class="flip-card-front">
+      <h3>SIWM/SOAR</h3>
+    </div>
+    <div class="flip-card-back">
+      <p>Security Information & Event Management/Orchestration & Automation</p>
+    </div>
+  </div>
+</div>
+
+    <div class="flip-card">
+  <div class="flip-card-inner">
+    <div class="flip-card-front">
+      <h3>EDR/XDR</h3>
+    </div>
+    <div class="flip-card-back">
+      <p>Endpoint/Extended Detectioin & Response</p>
+    </div>
+  </div>
+</div>
+
+    <div class="flip-card">
+  <div class="flip-card-inner">
+    <div class="flip-card-front">
+      <h3>IoC</h3>
+    </div>
+    <div class="flip-card-back">
+      <p>Indicator of Compromisse</p>
+    </div>
+  </div>
+</div>
+
+    <div class="flip-card">
+  <div class="flip-card-inner">
+    <div class="flip-card-front">
+      <h3>Incident response</h3>
+    </div>
+    <div class="flip-card-back">
+      <p>Vorfallsbehandlung</p>
+    </div>
+  </div>
+</div>
+     </details>
+
+      <!--KATEGORIE 5 -->
+<details class="kategorie">
+ <summary class="bild-header">
+  <img src="1_s_7tbQDcxJ5eBR6WwC30DA.jpg" alt="Grafik der CIA Triad" class="kategorie-bild">
+   <h2>5. Security Program Management and Oversight (Governance, Risiko & Compliance)</h2>
+ </summary>
+
+    <div class="flip-card">
+  <div class="flip-card-inner">
+    <div class="flip-card-front">
+      <h3>Governance</h3>
+    </div>
+    <div class="flip-card-back">
+      <p>Sicherheits-Governance</p>
+    </div>
+  </div>
+</div>
+
+    <div class="flip-card">
+  <div class="flip-card-inner">
+    <div class="flip-card-front">
+      <h3>Risk appetite/Risk tolerance</h3>
+    </div>
+    <div class="flip-card-back">
+      <p>Risikobereitschaft/Risikotoleranz</p>
+    </div>
+  </div>
+</div>
+
+    <div class="flip-card">
+  <div class="flip-card-inner">
+    <div class="flip-card-front">
+      <h3>BIA</h3>
+    </div>
+    <div class="flip-card-back">
+      <p>Business Impact Analysis</p>
+    </div>
+  </div>
+</div>
+
+    <div class="flip-card">
+  <div class="flip-card-inner">
+    <div class="flip-card-front">
+      <h3>RTO/RPO</h3>
+    </div>
+    <div class="flip-card-back">
+      <p>Recovery Time Objective/Recovery Point Objective</p>
+    </div>
+  </div>
+</div>
+
+    <div class="flip-card">
+  <div class="flip-card-inner">
+    <div class="flip-card-front">
+      <h3>Compliance/Audit</h3>
+    </div>
+    <div class="flip-card-back">
+      <p>Regelkonformität/Prüfung</p>
+    </div>
+  </div>
+</div>
+
+    <div class="flip-card">
+  <div class="flip-card-inner">
+    <div class="flip-card-front">
+      <h3>Third-party risk</h3>
+    </div>
+    <div class="flip-card-back">
+      <p>Drittanbieter_Risiko</p>
+    </div>
+  </div>
+</div>
+</details>
+ 
+ <script>
+  document.querySelectorAll('.flip-card').forEach(card => {
+  card.addEventListener('click', () => {
+   card.classList.toggle('flipped');
+  });
+ });
+ </script>
+
+</body>
+</html>
