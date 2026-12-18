@@ -790,24 +790,29 @@ details.kategorie {
    // Sorgt automatisch dafür, dass Seite 2 und 3 nicht in der Hauptseite gefangen sind 
    document.body.appendChild(document.getElementById('aufgaben-seite')); 
    document.body.appendChild(document.getElementById('grundlagen-seite')); 
+   document.body.appendChild(document.getElementById('kontrollen-seite'));
    
    function zeigeHauptseite() { 
     document.getElementById('hauptseite').style.display = 'block';
     document.getElementById('aufgaben-seite').style.display = 'none'; 
     document.getElementById('grundlagen-seite').style.display = 'none'; 
+    document.getElementById('kontrollen-seite').style.display = 'none'; 
     window.scrollTo(0, 0); 
    }
    
    function zeigeAufgaben() { 
     document.getElementById('hauptseite').style.display = 'none'; 
     document.getElementById('aufgaben-seite').style.display = 'block'; 
-    document.getElementById('grundlagen-seite').style.display = 'none'; window.scrollTo(0, 0);
+    document.getElementById('grundlagen-seite').style.display = 'none'; 
+    document.getElementById('kontrollen-seite').style.display = 'none';
+    window.scrollTo(0, 0);
    }
    
    function zeigeGrundlagen() { 
     document.getElementById('hauptseite').style.display = 'none'; 
     document.getElementById('aufgaben-seite').style.display = 'none';
     document.getElementById('grundlagen-seite').style.display = 'block'; 
+     document.getElementById('kontrollen-seite').style.display = 'block';
     window.scrollTo(0, 0); 
    } 
   </script>
