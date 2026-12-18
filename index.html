@@ -758,22 +758,29 @@ details.kategorie {
    </div> 
   
   </div>
- <!-- SKRIPT ZUM UMBLÄTTERN --> 
- <script> 
-  function zeigeAufgaben() { 
-   document.getElementById('hauptseite').style.display = 'none'; 
-   document.getElementById('aufgaben-seite').style.display = 'block'; 
-   window.scrollTo(0, 0); 
-  }
+<!-- SKRIPT ZUM UMBLÄTTERN --> 
+  <script> 
+   function zeigeHauptseite() { 
+    document.getElementById('hauptseite').style.display = 'block'; 
+    document.getElementById('aufgaben-seite').style.display = 'none'; 
+    document.getElementById('grundlagen-seite').style.display = 'none'; 
+    window.scrollTo(0, 0); 
+   }
   
-  function zeigeHauptseite() { 
-   document.getElementById('aufgaben-seite').style.display = 'none'; 
-   document.getElementById('hauptseite').style.display = 'block'; 
-   window.scrollTo(0, 0); 
-  }
- </script> 
-
-</body>
---
-</body>
+   function zeigeAufgaben() { 
+    document.getElementById('hauptseite').style.display = 'none';
+    document.getElementById('aufgaben-seite').style.display = 'block'; 
+    document.getElementById('grundlagen-seite').style.display = 'none'; 
+    window.scrollTo(0, 0); 
+   }
+   
+   function zeigeGrundlagen() { 
+    document.getElementById('hauptseite').style.display = 'none'; 
+    document.getElementById('aufgaben-seite').style.display = 'none'; 
+    document.getElementById('grundlagen-seite').style.display = 'block'; 
+    window.scrollTo(0, 0);
+   }
+  </script>
+  
+</body> 
 </html>
